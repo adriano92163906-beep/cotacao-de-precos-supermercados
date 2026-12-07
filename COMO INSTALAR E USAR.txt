@@ -1,0 +1,66 @@
+COTAÇÃO PROGRAMA IG — robô de coleta de preços do site do IG (separado)
+========================================================================
+
+Ele só coleta preços do site do IG e grava a cotação na pasta "saida".
+Não mexe no robô de precificação, não envia nada e não precisa de estoque.
+
+
+INSTALAÇÃO MANUAL (uma vez por computador)
+------------------------------------------
+1. Instale o Python 3.12 (https://www.python.org/downloads/).
+   Na primeira tela do instalador, marque "Add python.exe to PATH".
+
+2. Copie esta pasta inteira ("Cotação programa IG") para o computador.
+   Exemplo: C:\Users\<seu usuário>\Documents\Cotação programa IG
+
+3. Abra o PowerShell dentro da pasta:
+   clique com o botão direito na pasta e escolha "Abrir no Terminal".
+
+4. Instale as bibliotecas (precisa de internet, leva 1 a 2 minutos):
+      python -m pip install -r requirements.txt
+
+5. O Microsoft Edge já vem no Windows. Não precisa instalar outro navegador.
+
+6. Teste a loja (abre o Edge e escolhe Porto Velho - Av. Sete de Setembro):
+      python coleta_ig.py --loja
+   Deve aparecer "loja certa".
+
+
+COMO USAR
+---------
+Pelo atalho: dê dois cliques em COLETAR.bat e responda o departamento e a quantidade.
+
+Pelo PowerShell, dentro da pasta:
+   python coleta_ig.py                          lista os departamentos com catálogo
+   python coleta_ig.py bebidas                  coleta todos os produtos de Bebidas
+   python coleta_ig.py bebidas --limite 300     coleta só os 300 primeiros
+   python coleta_ig.py bebidas --lista minha.csv  coleta só as URLs do arquivo (coluna URL, separador ;)
+
+Departamentos com catálogo: acougue, bebe-e-infantil, bebidas, bebidas-alcoolicas,
+frios-e-laticinios, limpeza, mercearia, padaria, peixes.
+
+Resultado: saida\cotacao_<departamento>_<AAAAMMDD>.csv
+Log:       saida\log_coleta.txt
+Para usar no robô de precificação, copie o CSV para a pasta 0_entrada dele.
+
+
+REGRAS (as mesmas do robô do IG)
+--------------------------------
+- 20 segundos entre produtos, lotes de 20 e 5 minutos de pausa entre lotes.
+  Tempo aproximado: 100 produtos = 50 min, 300 produtos = 2h30.
+- Se o site responder ERRO 403 (bloqueio) ou 429, o robô PARA na hora e não tenta contornar.
+  Espere algumas horas sem acessar o site antes de tentar de novo.
+- Parou no meio? Rode o mesmo comando no mesmo dia: ele continua de onde parou.
+- Não aceita o banner de cookies do site.
+- Não deixe duas coletas rodando ao mesmo tempo (nem neste robô, nem no robô de precificação).
+
+
+O QUE TEM NA PASTA
+------------------
+coleta_ig.py            o robô
+COLETAR.bat             atalho com perguntas
+requirements.txt        bibliotecas do Python
+extrator\               leitor de preço do robô do IG original (etapa 6)
+catalogos\<depto>\      lista de produtos do site por departamento
+saida\                  cotações coletadas e log
+perfil_edge\            criada no primeiro uso (sessão do Edge e loja escolhida)

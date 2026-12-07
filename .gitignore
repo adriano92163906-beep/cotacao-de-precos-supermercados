@@ -1,0 +1,8 @@
+/perfil_edge/
+/saida/
+/relatorio/
+__pycache__/
+*.pyc
+.env
+.env.*
+/.venv/
